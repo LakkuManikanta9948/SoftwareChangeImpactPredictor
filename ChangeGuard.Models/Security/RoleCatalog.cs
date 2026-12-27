@@ -1,22 +1,23 @@
+using ChangeGuard.Models;
 namespace ChangeGuard.Models.Security;
 
 public static class RoleCatalog
 {
     public const string SuperAdmin = "SuperAdmin";
     public const string PlatformAdmin = "PlatformAdmin";
-    public const string OrganisationOwner = "OrganisationOwner";
-    public const string OrganisationAdmin = "OrganisationAdmin";
+    public const string OrganisationOwner = OrganisationRoles.Owner;
+    public const string OrganisationAdmin = OrganisationRoles.Admin;
     public const string ProjectManager = "ProjectManager";
-    public const string Developer = "Developer";
+    public const string Developer = OrganisationRoles.Developer;
     public const string SeniorDeveloper = "SeniorDeveloper";
-    public const string CodeReviewer = "CodeReviewer";
-    public const string QaEngineer = "QaEngineer";
+    public const string CodeReviewer = OrganisationRoles.Reviewer;
+    public const string QaEngineer = OrganisationRoles.QaEngineer;
     public const string QaLead = "QaLead";
     public const string ReleaseManager = "ReleaseManager";
     public const string DevOpsEngineer = "DevOpsEngineer";
     public const string Auditor = "Auditor";
     public const string ClientStakeholder = "ClientStakeholder";
-    public const string ReadOnlyUser = "ReadOnlyUser";
+    public const string ReadOnlyUser = OrganisationRoles.ReadOnlyUser;
 
     public static readonly (string Key, string Name, RoleScope Scope)[] All =
     [
