@@ -1,0 +1,10 @@
+@model ChangeGuard.UI.Models.AddOrganisationMemberViewModel
+@{ var organisation = (ChangeGuard.Models.Organisation)ViewData["Organisation"]!; ViewData["Title"] = "Add team member"; }
+<section class="panel auth-panel"><p class="eyebrow">@organisation.Name</p><h1>Add team member</h1>
+<p>The person must already have a ChangeGuard account. Only an Owner or Admin can add members; only the Owner can assign Admin.</p>
+<form asp-action="Add" asp-route-organisationId="@organisation.Id" method="post">
+<div asp-validation-summary="ModelOnly"></div>
+<label asp-for="Email"></label><input asp-for="Email" placeholder="teammate@company.com" /><span asp-validation-for="Email"></span>
+<label asp-for="Role"></label><select asp-for="Role"><option value="Admin">Admin</option><option value="Developer">Developer</option><option value="Reviewer">Reviewer</option><option value="QA Engineer">QA Engineer</option><option value="ReadOnly User">ReadOnly User</option></select>
+<button type="submit">Add member</button>
+</form><p><a asp-action="Index" asp-route-organisationId="@organisation.Id">Back to members</a></p></section>
