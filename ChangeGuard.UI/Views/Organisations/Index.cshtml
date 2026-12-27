@@ -2,4 +2,4 @@
 @{ ViewData["Title"] = "Organisations"; }
 <section class="page-heading"><div><p class="eyebrow">WORKSPACE</p><h1>Your organisations</h1></div><a class="primary-link" asp-action="Create">Create organisation</a></section>
 @if (Model.Count == 0) { <section class="panel"><h2>No organisations yet</h2><p>Create an organisation to start managing repositories and analysis projects.</p><a class="primary-link" asp-action="Create">Create your first organisation</a></section> }
-else { <div class="org-grid">@foreach (var item in Model) { <article class="panel"><h2>@item.Name</h2><p class="muted">@item.Slug</p><p>Created @item.CreatedAtUtc.ToLocalTime().ToString("dd MMM yyyy")</p></article> }</div> }
+else { <div class="org-grid">@foreach (var item in Model) { <article class="panel"><h2>@item.Name</h2><p class="muted">@item.Slug</p><p>Created @item.CreatedAtUtc.ToLocalTime().ToString("dd MMM yyyy")</p><a asp-controller="Members" asp-action="Index" asp-route-organisationId="@item.Id">Manage members</a></article> }</div> }
