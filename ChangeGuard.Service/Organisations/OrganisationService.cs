@@ -1,4 +1,5 @@
 using ChangeGuard.Models;
+using ChangeGuard.Models.Core;
 using Microsoft.EntityFrameworkCore;
 namespace ChangeGuard.Service.Organisations;
 public interface IOrganisationService
