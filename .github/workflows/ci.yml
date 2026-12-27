@@ -37,14 +37,18 @@ jobs:
         run: dotnet test ChangeGuard.sln --configuration Release --no-build --logger "trx;LogFileName=test-results.trx"
       - name: Install EF Core CLI
         run: dotnet tool install --global dotnet-ef --version 10.0.0
-      - name: Generate phase-one baseline snapshot and RBAC migration
+      - name: Generate phase-one baseline snapshot and RBAC migration when absent
         run: |
-          git fetch origin feature/phase-1-foundation
-          git worktree add /tmp/changeguard-phase1 origin/feature/phase-1-foundation
-          dotnet restore /tmp/changeguard-phase1/ChangeGuard.Models/ChangeGuard.Models.csproj
-          dotnet ef migrations add BaselineSnapshot --project /tmp/changeguard-phase1/ChangeGuard.Models/ChangeGuard.Models.csproj --startup-project /tmp/changeguard-phase1/ChangeGuard.Models/ChangeGuard.Models.csproj --context ChangeGuard.Models.Core.DatabaseContext --output-dir Migrations
-          cp /tmp/changeguard-phase1/ChangeGuard.Models/Migrations/DatabaseContextModelSnapshot.cs ChangeGuard.Models/Migrations/DatabaseContextModelSnapshot.cs
-          dotnet ef migrations add AddEnterpriseRbac --project ChangeGuard.Models/ChangeGuard.Models.csproj --startup-project ChangeGuard.Models/ChangeGuard.Models.csproj --context ChangeGuard.Models.Core.DatabaseContext --output-dir Migrations
+          if [ ! -f ChangeGuard.Models/Migrations/DatabaseContextModelSnapshot.cs ] || ! compgen -G 'ChangeGuard.Models/Migrations/*_AddEnterpriseRbac.cs' > /dev/null; then
+            git fetch origin feature/phase-1-foundation
+            git worktree add /tmp/changeguard-phase1 origin/feature/phase-1-foundation
+            dotnet restore /tmp/changeguard-phase1/ChangeGuard.Models/ChangeGuard.Models.csproj
+            dotnet ef migrations add BaselineSnapshot --project /tmp/changeguard-phase1/ChangeGuard.Models/ChangeGuard.Models.csproj --startup-project /tmp/changeguard-phase1/ChangeGuard.Models/ChangeGuard.Models.csproj --context ChangeGuard.Models.Core.DatabaseContext --output-dir Migrations
+            cp /tmp/changeguard-phase1/ChangeGuard.Models/Migrations/DatabaseContextModelSnapshot.cs ChangeGuard.Models/Migrations/DatabaseContextModelSnapshot.cs
+            dotnet ef migrations add AddEnterpriseRbac --project ChangeGuard.Models/ChangeGuard.Models.csproj --startup-project ChangeGuard.Models/ChangeGuard.Models.csproj --context ChangeGuard.Models.Core.DatabaseContext --output-dir Migrations
+          else
+            echo "Committed EF snapshot and RBAC migration found; using checked-in migration artifacts."
+          fi
       - name: Create CI database
         run: |
           container_id=$(docker ps -q --filter ancestor=mcr.microsoft.com/mssql/server:2022-latest | head -n 1)
