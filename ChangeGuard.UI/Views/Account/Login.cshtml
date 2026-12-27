@@ -1,0 +1,11 @@
+@model ChangeGuard.UI.Models.LoginViewModel
+@{ ViewData["Title"] = "Sign in"; }
+<section class="panel auth-panel"><h1>Welcome back</h1>
+<form asp-action="Login" method="post">
+<div asp-validation-summary="ModelOnly"></div>
+<label asp-for="Email"></label><input asp-for="Email" /><span asp-validation-for="Email"></span>
+<label asp-for="Password"></label><input asp-for="Password" /><span asp-validation-for="Password"></span>
+<label><input asp-for="RememberMe" /> Remember me</label>
+<input type="hidden" name="returnUrl" value="@ViewData["ReturnUrl"]" />
+<button type="submit">Sign in</button>
+</form><p>New to ChangeGuard? <a asp-action="Register">Create an account</a></p></section>

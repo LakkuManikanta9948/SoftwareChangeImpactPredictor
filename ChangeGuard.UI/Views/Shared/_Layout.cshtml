@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>@ViewData["Title"] - ChangeGuard AI</title>
+<link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body>
+<header class="site-header">
+<a class="brand" asp-controller="Home" asp-action="Index">ChangeGuard <span>AI</span></a>
+<nav>
+<a asp-controller="Home" asp-action="Index">Home</a>
+@if (User.Identity?.IsAuthenticated == true) {
+<a asp-controller="Organisations" asp-action="Index">Organisations</a>
+<form asp-controller="Account" asp-action="Logout" method="post" class="inline-form"><button class="nav-button" type="submit">Sign out</button></form>
+} else {
+<a asp-controller="Account" asp-action="Login">Sign in</a>
+<a asp-controller="Account" asp-action="Register">Create account</a>
+}
+</nav>
+</header>
+<main class="container">@RenderBody()</main>
+<script src="~/js/site.js" asp-append-version="true"></script>
+@await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

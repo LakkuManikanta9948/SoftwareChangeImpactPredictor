@@ -1,0 +1,8 @@
+@model IReadOnlyList<ChangeGuard.Models.OrganisationMember>
+@{ var organisation = (ChangeGuard.Models.Organisation)ViewData["Organisation"]!; ViewData["Title"] = "Team members"; }
+<section class="page-heading"><div><p class="eyebrow">@organisation.Name</p><h1>Team members</h1></div><a class="primary-link" asp-action="Add" asp-route-organisationId="@organisation.Id">Add member</a></section>
+<section class="panel">
+<table class="data-table"><thead><tr><th>Member</th><th>Email</th><th>Role</th><th>Joined</th></tr></thead><tbody>
+@foreach (var member in Model) { <tr><td>@member.User.DisplayName</td><td>@member.User.Email</td><td>@member.Role</td><td>@member.JoinedAtUtc.ToLocalTime().ToString("dd MMM yyyy")</td></tr> }
+</tbody></table>
+</section>

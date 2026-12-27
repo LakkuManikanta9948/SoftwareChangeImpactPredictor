@@ -1,13 +1,12 @@
 # Implementation Plan
 
-## Phase 1 — Foundation
-- Solution and project structure.
-- SQL Server EF Core persistence and migrations.
-- Identity authentication and six application roles.
-- Organisation creation, membership and tenant-scoped access.
-- MVC account and organisation workflows.
-- API and Worker host baseline.
-- Unit/integration tests for permissions and tenant isolation.
+## Phase 1 — Foundation (in progress)
+- Portfolio-aligned solution and project layout.
+- SQL Server EF Core persistence and initial migration.
+- Identity registration/login/logout.
+- Organisation creation and membership.
+- Six organisation roles and tenant-scoped organisation queries.
+- Integration and cross-tenant access tests.
 
 ## Phase 2 — GitHub and indexing
 - Secure GitHub App/OAuth connection and encrypted credential storage.
@@ -27,7 +26,7 @@
 
 ## Phase 5 — Extended impact
 - API consumers, database schema/migrations, Razor views and workflow metadata.
-- Evidence-backed relationships only; unsupported inference remains heuristic.
+- Unsupported inference remains heuristic.
 
 ## Phase 6 — Risk and regression
 - Explainable risk factors and thresholds.
