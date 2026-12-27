@@ -88,13 +88,13 @@ public sealed class PermissionService(DatabaseContext db) : IPermissionService
         if (projectId.HasValue)
         {
             var project = await (
-                from m in db.ProjectMemberships join project in db.Projects on m.ProjectId equals project.Id
+                from m in db.ProjectMemberships join projectEntity in db.Projects on m.ProjectId equals projectEntity.Id
                 join role in db.RoleDefinitions on m.RoleId equals role.Id
                 join rp in db.RolePermissions on role.Id equals rp.RoleId
                 join p in db.Permissions on rp.PermissionId equals p.Id
-                where m.UserId == userId && m.ProjectId == projectId && project.IsActive &&
-                      m.OrganisationId == project.OrganisationId &&
-                      (!organisationId.HasValue || project.OrganisationId == organisationId) &&
+                where m.UserId == userId && m.ProjectId == projectId && projectEntity.IsActive &&
+                      m.OrganisationId == projectEntity.OrganisationId &&
+                      (!organisationId.HasValue || projectEntity.OrganisationId == organisationId) &&
                       role.IsActive && (!m.ExpiresAtUtc.HasValue || m.ExpiresAtUtc > now)
                 select p.Key).ToListAsync(cancellationToken);
             keys.UnionWith(project);
