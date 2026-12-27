@@ -32,7 +32,7 @@ Apply migrations and run:
 
     dotnet restore ChangeGuard.sln
     dotnet build ChangeGuard.sln
-    dotnet ef database update --project ChangeGuard.Models/ChangeGuard.Models.csproj --startup-project ChangeGuard.UI/ChangeGuard.UI.csproj --context ChangeGuard.Models.DatabaseContext
+    dotnet ef database update --project ChangeGuard.Models/ChangeGuard.Models.csproj --startup-project ChangeGuard.UI/ChangeGuard.UI.csproj --context ChangeGuard.Models.Core.DatabaseContext
     dotnet run --project ChangeGuard.UI/ChangeGuard.UI.csproj
     dotnet test ChangeGuard.sln
 
