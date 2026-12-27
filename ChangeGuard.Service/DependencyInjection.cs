@@ -1,4 +1,5 @@
 using ChangeGuard.Service.Organisations;
+using ChangeGuard.Models.Security;
 using ChangeGuard.Service.Security;
 using Microsoft.Extensions.DependencyInjection;
 namespace ChangeGuard.Service;
