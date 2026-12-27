@@ -1,6 +1,6 @@
 <Project Sdk="Microsoft.NET.Sdk.Worker">
   <ItemGroup>
-    <ProjectReference Include="..\\ChangeGuard.Service\\ChangeGuard.Service.csproj" />
+    <ProjectReference Include="..\ChangeGuard.Service\ChangeGuard.Service.csproj" />
     <PackageReference Include="Microsoft.Extensions.Hosting" Version="10.0.0" />
   </ItemGroup>
 </Project>
