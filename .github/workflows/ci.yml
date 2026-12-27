@@ -37,7 +37,7 @@ jobs:
       - name: Generate migration
         run: dotnet ef migrations add RbacSchemaVerification --project ChangeGuard.Models/ChangeGuard.Models.csproj --startup-project ChangeGuard.UI/ChangeGuard.UI.csproj --context ChangeGuard.Models.Core.DatabaseContext --output-dir Migrations
       - name: Verify SQL Server migration
-        run: dotnet ef database update --project ChangeGuard.Models/ChangeGuard.Models.csproj --startup-project ChangeGuard.UI/ChangeGuard.UI.csproj --context ChangeGuard.Models.Core.DatabaseContext
+        run: dotnet ef database update --project ChangeGuard.Models/ChangeGuard.Models.csproj --startup-project ChangeGuard.UI/ChangeGuard.UI.csproj --context ChangeGuard.Models.Core.DatabaseContext --connection "$ConnectionStrings__DefaultConnection"
 
       - name: Upload generated EF migration
         if: success()
