@@ -1,0 +1,8 @@
+@model ChangeGuard.UI.Models.CreateOrganisationViewModel
+@{ ViewData["Title"] = "Create organisation"; }
+<section class="panel auth-panel"><h1>Create organisation</h1><p>Your account will become the Owner of this organisation.</p>
+<form asp-action="Create" method="post"><div asp-validation-summary="ModelOnly"></div>
+<label asp-for="Name"></label><input asp-for="Name" placeholder="Example: Acme Engineering" /><span asp-validation-for="Name"></span>
+<button type="submit">Create organisation</button>
+</form><p><a asp-action="Index">Back to organisations</a></p></section>
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }
