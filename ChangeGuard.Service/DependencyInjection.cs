@@ -8,6 +8,7 @@ public static class DependencyInjection
     {
         services.AddScoped<IOrganisationService, OrganisationService>();
         services.AddScoped<IPermissionService, PermissionService>();
+        services.AddScoped<RbacSeeder>();
         return services;
     }
 }
