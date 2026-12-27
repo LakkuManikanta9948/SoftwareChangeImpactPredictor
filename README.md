@@ -2,30 +2,41 @@
 
 **Before changing code, know what could break.**
 
-A multi-tenant SaaS platform for evidence-based software change impact intelligence. The MVP focuses on C#/.NET repositories. Deterministic static analysis is the source of truth; AI is an optional explanation layer and must never invent dependencies or test results.
+A multi-tenant SaaS platform for evidence-based software change impact intelligence. The MVP focuses on C#/.NET repositories. Deterministic analysis is the source of truth; AI is an optional explanation layer.
 
-## Portfolio-style layered architecture
+## Portfolio-aligned project structure
 
-- ChangeGuard.Models — domain entities, Identity types, EF Core DbContext and migrations.
-- ChangeGuard.Service — application use cases, interfaces, validation and analysis orchestration.
-- ChangeGuard.UI — ASP.NET Core MVC SaaS interface.
-- ChangeGuard.API — ASP.NET Core Web API for integrations and external clients.
-- ChangeGuard.Worker — background indexing and analysis jobs.
-- ChangeGuard.Tests — unit, integration, security and architecture tests.
+The core layout intentionally follows the existing Portfolio repository:
 
-Dependency direction: UI/API/Worker → Service → Models.
+- ChangeGuard.Models — domain entities, Identity and EF Core DatabaseContext.
+- ChangeGuard.Service — business services and application use cases.
+- ChangeGuard.UI — ASP.NET Core MVC application.
+- ChangeGuard.Tests — automated tests.
+- ChangeGuard.Database — reviewed SQL scripts and database documentation.
+
+Additional hosts required by this product:
+- ChangeGuard.API — ASP.NET Core Web API.
+- ChangeGuard.Worker — background repository indexing and analysis jobs.
+
+Dependency direction: UI/API/Worker → Service → Models. Database migrations are maintained with Models, matching Portfolio's EF Core convention.
 
 ## Stack
-.NET 10, C#, ASP.NET Core MVC, ASP.NET Core Web API, SQL Server, EF Core, Roslyn, GitHub API, xUnit, Playwright and Docker.
+.NET 10, C#, ASP.NET Core MVC/API, SQL Server, EF Core, Roslyn, GitHub API, xUnit, Playwright and Docker.
 
-## Build
-Install the .NET 10 SDK and SQL Server, configure ConnectionStrings:DefaultConnection using User Secrets or environment variables, then run:
+## Configure local database
+Set the connection string using User Secrets (run from ChangeGuard.UI):
+
+    dotnet user-secrets set "ConnectionStrings:DefaultConnection" "Server=(localdb)\\MSSQLLocalDB;Database=ChangeGuardAI;Trusted_Connection=True;MultipleActiveResultSets=true;TrustServerCertificate=True"
+
+Apply migrations and run:
 
     dotnet restore ChangeGuard.sln
     dotnet build ChangeGuard.sln
+    dotnet ef database update --project ChangeGuard.Models/ChangeGuard.Models.csproj --startup-project ChangeGuard.UI/ChangeGuard.UI.csproj --context ChangeGuard.Models.DatabaseContext
+    dotnet run --project ChangeGuard.UI/ChangeGuard.UI.csproj
     dotnet test ChangeGuard.sln
-    dotnet run --project src/ChangeGuard.UI
 
-Never commit credentials. Production uses SQL Server; no production in-memory database is configured.
+The application intentionally fails fast when no SQL Server connection string is configured. There is no production in-memory database.
 
-See docs/ARCHITECTURE.md and docs/IMPLEMENTATION-PLAN.md. Features are complete only after implementation, build and relevant tests have actually executed.
+## Security
+Identity passwords require at least 12 characters with uppercase, lowercase, digit and non-alphanumeric characters. Login lockout is enabled. Organisation queries are scoped by authenticated user membership. Never commit secrets or private source code.
