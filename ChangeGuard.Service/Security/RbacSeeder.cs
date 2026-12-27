@@ -1,3 +1,4 @@
+using ChangeGuard.Models;
 using ChangeGuard.Models.Core;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
