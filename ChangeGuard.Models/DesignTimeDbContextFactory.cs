@@ -1,5 +1,6 @@
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Design;
+using ChangeGuard.Models.Core;
 namespace ChangeGuard.Models;
 public sealed class DesignTimeDbContextFactory : IDesignTimeDbContextFactory<DatabaseContext>
 {
