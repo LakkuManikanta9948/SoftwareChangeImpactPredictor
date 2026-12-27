@@ -1,0 +1,30 @@
+:root { font-family: Inter, "Segoe UI", Arial, sans-serif; color-scheme: light dark; }
+* { box-sizing: border-box; }
+body { margin: 0; background: #0b1220; color: #e8eef9; }
+.site-header { display:flex; justify-content:space-between; align-items:center; gap:1rem; padding:1.2rem 5vw; border-bottom:1px solid #263247; }
+.brand { color:#f4f7fb; font-weight:750; font-size:1.2rem; text-decoration:none; }
+.brand span,.eyebrow { color:#66d9c2; }
+nav { display:flex; align-items:center; gap:1.2rem; } nav a,.nav-button { color:#bdc9d9; text-decoration:none; }
+.inline-form { display:inline; margin:0; }
+.nav-button { background:transparent; border:0; padding:0; font:inherit; cursor:pointer; }
+.container { width:min(1100px,90vw); margin:0 auto; }
+.hero { padding:clamp(4rem,12vw,8rem) 0; max-width:760px; }
+.eyebrow { font-size:.78rem; font-weight:700; letter-spacing:.16em; }
+h1 { font-size:clamp(2.5rem,7vw,5rem); line-height:1.04; margin:1rem 0; }
+.hero>p { color:#bdc9d9; font-size:1.1rem; line-height:1.7; }
+.primary-link,.secondary-link { display:inline-block; margin:1rem 1rem 0 0; padding:.8rem 1.1rem; border-radius:9px; text-decoration:none; }
+.primary-link { background:#66d9c2; color:#07131a; font-weight:700; }
+.secondary-link { border:1px solid #42536d; color:#e8eef9; }
+.panel { background:#111d30; border:1px solid #34435b; border-radius:14px; padding:1.5rem; margin:1.5rem 0; }
+.auth-panel { max-width:560px; margin:4rem auto; }
+label { display:block; margin:.8rem 0 .25rem; }
+input:not([type=checkbox]) { width:100%; padding:.8rem; margin:.35rem 0 1rem; border:1px solid #42536d; border-radius:8px; background:#0b1220; color:#fff; }
+input[type=checkbox] { width:auto; }
+button { padding:.8rem 1.1rem; border:0; border-radius:8px; background:#66d9c2; color:#07131a; font-weight:700; cursor:pointer; }
+.validation-summary-errors,.field-validation-error { color:#ff9d9d; }
+.validation-summary-errors ul { padding-left:1.2rem; }
+.page-heading { display:flex; justify-content:space-between; align-items:center; gap:1rem; margin:3rem 0 1rem; }
+.page-heading h1 { font-size:2.4rem; margin:.3rem 0; }
+.org-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:1rem; }
+.muted { color:#a9b8cd; }
+@media(max-width:640px) { .site-header,.page-heading { align-items:flex-start; flex-direction:column; } nav { flex-wrap:wrap; } }
