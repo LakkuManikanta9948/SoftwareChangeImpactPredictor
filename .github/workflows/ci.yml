@@ -58,6 +58,7 @@ jobs:
           container_id=$(docker ps -q --filter ancestor=mcr.microsoft.com/mssql/server:2022-latest | head -n 1)
           docker exec "$container_id" /opt/mssql-tools18/bin/sqlcmd -S localhost -U sa -P "$MSSQL_SA_PASSWORD" -C -d ChangeGuardCI -Q "IF NOT EXISTS (SELECT 1 FROM __EFMigrationsHistory WHERE MigrationId LIKE '%AddEnterpriseRbac') THROW 51000, 'RBAC migration missing from history', 1; IF OBJECT_ID(N'Permissions', N'U') IS NULL THROW 51001, 'Permissions table missing', 1; IF OBJECT_ID(N'RoleDefinitions', N'U') IS NULL THROW 51002, 'RoleDefinitions table missing', 1; IF OBJECT_ID(N'Projects', N'U') IS NULL THROW 51003, 'Projects table missing', 1; IF OBJECT_ID(N'ApprovalSteps', N'U') IS NULL THROW 51004, 'ApprovalSteps table missing', 1;"
       - name: Commit verified EF migration
+        if: github.event_name == 'push' && github.ref_name == 'feature/rbac-enterprise'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
