@@ -41,6 +41,7 @@ jobs:
         run: |
           git fetch origin feature/phase-1-foundation
           git worktree add /tmp/changeguard-phase1 origin/feature/phase-1-foundation
+          dotnet restore /tmp/changeguard-phase1/ChangeGuard.Models/ChangeGuard.Models.csproj
           dotnet ef migrations add BaselineSnapshot --project /tmp/changeguard-phase1/ChangeGuard.Models/ChangeGuard.Models.csproj --startup-project /tmp/changeguard-phase1/ChangeGuard.Models/ChangeGuard.Models.csproj --context ChangeGuard.Models.Core.DatabaseContext --output-dir Migrations
           cp /tmp/changeguard-phase1/ChangeGuard.Models/Migrations/DatabaseContextModelSnapshot.cs ChangeGuard.Models/Migrations/DatabaseContextModelSnapshot.cs
           dotnet ef migrations add AddEnterpriseRbac --project ChangeGuard.Models/ChangeGuard.Models.csproj --startup-project ChangeGuard.Models/ChangeGuard.Models.csproj --context ChangeGuard.Models.Core.DatabaseContext --output-dir Migrations
