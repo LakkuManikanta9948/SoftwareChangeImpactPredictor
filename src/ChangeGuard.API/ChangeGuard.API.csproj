@@ -1,0 +1,6 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+  <ItemGroup>
+    <ProjectReference Include="..\\ChangeGuard.Models\\ChangeGuard.Models.csproj" />
+    <ProjectReference Include="..\\ChangeGuard.Service\\ChangeGuard.Service.csproj" />
+  </ItemGroup>
+</Project>
