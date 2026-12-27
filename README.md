@@ -8,7 +8,7 @@ A multi-tenant SaaS platform for evidence-based software change impact intellige
 
 The core layout intentionally follows the existing Portfolio repository:
 
-- ChangeGuard.Models — domain entities, Identity and EF Core DatabaseContext.
+- ChangeGuard.Models — domain entities, Identity and EF Core Core/DatabaseContext.
 - ChangeGuard.Service — business services and application use cases.
 - ChangeGuard.UI — ASP.NET Core MVC application.
 - ChangeGuard.Tests — automated tests.
