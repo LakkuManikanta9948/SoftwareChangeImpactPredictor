@@ -1,5 +1,6 @@
 using System;
 using ChangeGuard.Models;
+using ChangeGuard.Models.Core;
 using Microsoft.EntityFrameworkCore.Infrastructure;
 using Microsoft.EntityFrameworkCore.Migrations;
 namespace ChangeGuard.Models.Migrations;
