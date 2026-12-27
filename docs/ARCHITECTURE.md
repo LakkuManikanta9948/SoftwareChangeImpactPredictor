@@ -9,7 +9,7 @@
       Organisation.cs
       OrganisationMember.cs
       OrganisationRoles.cs
-      DatabaseContext.cs
+      Core/DatabaseContext.cs
       Migrations/
       Projects/
       Repositories/
