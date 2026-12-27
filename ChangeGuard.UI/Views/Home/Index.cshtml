@@ -1,0 +1,8 @@
+@{ ViewData["Title"] = "Home"; }
+<section class="hero">
+<p class="eyebrow">SOFTWARE CHANGE INTELLIGENCE</p>
+<h1>Understand the impact before you merge.</h1>
+<p>ChangeGuard AI analyses C# repositories, traces evidence-backed dependencies and helps teams focus regression testing.</p>
+@if (User.Identity?.IsAuthenticated == true) { <a class="primary-link" asp-controller="Organisations" asp-action="Index">Open workspace</a> }
+else { <a class="primary-link" asp-controller="Account" asp-action="Register">Create account</a><a class="secondary-link" asp-controller="Account" asp-action="Login">Sign in</a> }
+</section>
