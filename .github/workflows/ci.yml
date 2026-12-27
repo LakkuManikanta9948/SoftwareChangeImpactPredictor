@@ -7,6 +7,15 @@ on:
 jobs:
   build-and-test:
     runs-on: ubuntu-latest
+    services:
+      sqlserver:
+        image: mcr.microsoft.com/mssql/server:2022-latest
+        env:
+          ACCEPT_EULA: "Y"
+          MSSQL_PID: Developer
+          MSSQL_SA_PASSWORD: "ChangeGuard_CI_2026!Strong"
+        ports:
+          - 1433:1433
     steps:
       - uses: actions/checkout@v4
       - name: Setup .NET 10
@@ -19,3 +28,17 @@ jobs:
         run: dotnet build ChangeGuard.sln --configuration Release --no-restore
       - name: Test
         run: dotnet test ChangeGuard.sln --configuration Release --no-build --logger "trx;LogFileName=test-results.trx"
+      - name: Install EF Core CLI
+        run: dotnet tool install --global dotnet-ef --version 10.0.0
+      - name: Verify SQL Server migration
+        env:
+          CHANGEGUARD_CONNECTION_STRING: "Server=localhost,1433;Database=ChangeGuardCI;User Id=sa;Password=ChangeGuard_CI_2026!Strong;TrustServerCertificate=True;Encrypt=False"
+        run: |
+          for attempt in $(seq 1 18); do
+            if dotnet ef database update --project ChangeGuard.Models/ChangeGuard.Models.csproj --startup-project ChangeGuard.UI/ChangeGuard.UI.csproj --context ChangeGuard.Models.DatabaseContext; then
+              exit 0
+            fi
+            sleep 10
+          done
+          echo "SQL Server migration did not complete after retries."
+          exit 1
