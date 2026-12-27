@@ -1,0 +1,14 @@
+:root { font-family: Inter, "Segoe UI", Arial, sans-serif; color-scheme: light dark; }
+* { box-sizing: border-box; }
+body { margin: 0; background: #0b1220; color: #e8eef9; }
+.site-header { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: 1.2rem 5vw; border-bottom: 1px solid #263247; }
+.brand { color: #f4f7fb; font-weight: 750; font-size: 1.2rem; text-decoration: none; }
+.brand span, .eyebrow { color: #66d9c2; }
+.tagline, .notice { color: #a9b8cd; }
+.container { width: min(1100px, 90vw); margin: 0 auto; }
+.hero { padding: clamp(4rem, 12vw, 8rem) 0; max-width: 760px; }
+.eyebrow { font-size: .78rem; font-weight: 700; letter-spacing: .16em; }
+h1 { font-size: clamp(2.5rem, 7vw, 5rem); line-height: 1.04; margin: 1rem 0; }
+.hero > p { color: #bdc9d9; font-size: 1.1rem; line-height: 1.7; }
+.notice { margin-top: 2rem; padding: 1rem 1.2rem; border: 1px solid #34435b; border-radius: 12px; background: #111d30; }
+@media (max-width: 640px) { .site-header { align-items: flex-start; flex-direction: column; } }
