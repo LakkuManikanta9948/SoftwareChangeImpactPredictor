@@ -4,7 +4,7 @@ This folder mirrors Portfolio.Database for reviewed SQL scripts and database ope
 
 Create and apply migrations from the repository root:
 
-    dotnet ef migrations add InitialIdentityAndOrganisations --project ChangeGuard.Models/ChangeGuard.Models.csproj --startup-project ChangeGuard.UI/ChangeGuard.UI.csproj --context ChangeGuard.Models.DatabaseContext --output-dir Migrations
-    dotnet ef database update --project ChangeGuard.Models/ChangeGuard.Models.csproj --startup-project ChangeGuard.UI/ChangeGuard.UI.csproj --context ChangeGuard.Models.DatabaseContext
+    dotnet ef migrations add InitialIdentityAndOrganisations --project ChangeGuard.Models/ChangeGuard.Models.csproj --startup-project ChangeGuard.UI/ChangeGuard.UI.csproj --context ChangeGuard.Models.Core.DatabaseContext --output-dir Migrations
+    dotnet ef database update --project ChangeGuard.Models/ChangeGuard.Models.csproj --startup-project ChangeGuard.UI/ChangeGuard.UI.csproj --context ChangeGuard.Models.Core.DatabaseContext
 
 Never commit credentials or production data.
