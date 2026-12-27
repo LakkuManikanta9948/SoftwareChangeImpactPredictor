@@ -1,19 +1,23 @@
 name: ChangeGuard CI
 on:
   push:
-    branches: [ main ]
+    branches: [ main, feature/rbac-enterprise ]
   pull_request:
     branches: [ main ]
 jobs:
   build-and-test:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    env:
+      ConnectionStrings__DefaultConnection: ${{ secrets.CI_SQL_CONNECTION_STRING }}
     services:
       sqlserver:
         image: mcr.microsoft.com/mssql/server:2022-latest
         env:
           ACCEPT_EULA: "Y"
           MSSQL_PID: Developer
-          MSSQL_SA_PASSWORD: "ChangeGuard_CI_2026!Strong"
+          MSSQL_SA_PASSWORD: ${{ secrets.CI_SQL_PASSWORD }}
         ports:
           - 1433:1433
     steps:
@@ -35,7 +39,7 @@ jobs:
           CHANGEGUARD_CONNECTION_STRING: "Server=localhost,1433;Database=ChangeGuardCI;User Id=sa;Password=ChangeGuard_CI_2026!Strong;TrustServerCertificate=True;Encrypt=False"
         run: |
           for attempt in $(seq 1 18); do
-            if dotnet ef database update --project ChangeGuard.Models/ChangeGuard.Models.csproj --startup-project ChangeGuard.UI/ChangeGuard.UI.csproj --context ChangeGuard.Models.DatabaseContext; then
+            if dotnet ef database update --project ChangeGuard.Models/ChangeGuard.Models.csproj --startup-project ChangeGuard.UI/ChangeGuard.UI.csproj --context ChangeGuard.Models.Core.DatabaseContext; then
               exit 0
             fi
             sleep 10
