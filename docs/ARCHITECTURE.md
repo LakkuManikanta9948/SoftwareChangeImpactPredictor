@@ -1,23 +1,60 @@
 # ChangeGuard AI — Architecture
 
-The solution follows the Portfolio repository's layered pattern (Models, Service, UI and Tests), extended with API and Worker hosts.
+## Project structure (aligned with Portfolio)
 
     ChangeGuard.sln
-    src/
-      ChangeGuard.Models/       Identity, Organisations, Projects, Repositories, Analysis, Risks, Persistence, Migrations
-      ChangeGuard.Service/      Authentication, Organisations, Projects, GitHub, Indexing, CodeAnalysis, ImpactAnalysis, Reporting
-      ChangeGuard.UI/           Areas, Controllers, Views, ViewModels, wwwroot
-      ChangeGuard.API/          Controllers, Contracts, Middleware
-      ChangeGuard.Worker/       Jobs, Processors
-    tests/ChangeGuard.Tests/    Unit, Integration, Security, Architecture
+    ChangeGuard.Models/
+      ApplicationUser.cs
+      ApplicationRole.cs
+      Organisation.cs
+      OrganisationMember.cs
+      OrganisationRoles.cs
+      DatabaseContext.cs
+      Migrations/
+      Projects/
+      Repositories/
+      Analysis/
+      Risks/
+    ChangeGuard.Service/
+      Organisations/
+      Projects/
+      GitHub/
+      Indexing/
+      CodeAnalysis/
+      ImpactAnalysis/
+      Reporting/
+    ChangeGuard.UI/
+      Controllers/
+      Models/
+      Views/
+      Services/
+      wwwroot/
+    ChangeGuard.Tests/
+      Unit/
+      Integration/
+      Security/
+      Architecture/
+    ChangeGuard.Database/
+      Scripts/
+      Stored Procedures/
+      Views/
+    ChangeGuard.API/
+      Controllers/
+      Contracts/
+      Middleware/
+    ChangeGuard.Worker/
+      Jobs/
+      Processors/
     docs/
 
+The four core projects follow Portfolio's Models / Service / UI / Tests arrangement. ChangeGuard.Database mirrors Portfolio.Database. API and Worker are additional executable hosts because the product needs integration endpoints and asynchronous repository analysis.
+
 ## Dependency rules
-- Models owns domain and persistence types; it must not reference host projects.
+- Models owns domain and persistence types; it does not reference host projects.
 - Service owns application use cases and may reference Models.
-- UI, API and Worker are composition roots and may reference Service and Models.
-- External systems are accessed through abstractions and replaceable implementations.
-- Tenant scope comes from authenticated organisation membership, never only from a caller-supplied organisation ID.
+- UI, API and Worker are composition roots and reference Service/Models.
+- External systems are accessed through abstractions.
+- Tenant scope is derived from authenticated organisation membership, never trusted solely from caller-supplied organisation IDs.
 
 ## Analysis pipeline
 1. Register repository and securely authorize GitHub access.
@@ -31,7 +68,7 @@ The solution follows the Portfolio repository's layered pattern (Models, Service
 9. Generate reports; AI may explain stored findings but cannot create facts.
 
 ## Evidence
-Each finding retains repository ID, commit SHA, file path, symbol identity, source line span, relationship kind, confidence class and analyzer version. Direct, statically resolved, heuristic and unresolved findings remain separate.
+Every finding stores repository ID, commit SHA, file path, symbol identity, source line span, relationship kind, confidence class and analyzer version. Direct, statically resolved, heuristic and unresolved findings remain separate.
 
 ## Tenant isolation
-All organisation-owned records carry OrganisationId. Queries must be scoped by authenticated membership. Background jobs revalidate tenant/repository ownership before execution.
+All organisation-owned records carry OrganisationId. Queries are scoped by authenticated membership. Background jobs revalidate tenant/repository ownership before execution.
