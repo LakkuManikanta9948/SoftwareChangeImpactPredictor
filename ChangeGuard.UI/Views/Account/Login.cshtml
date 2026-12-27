@@ -1,11 +1,46 @@
 @model ChangeGuard.UI.Models.LoginViewModel
-@{ ViewData["Title"] = "Sign in"; }
-<section class="panel auth-panel"><h1>Welcome back</h1>
-<form asp-action="Login" method="post">
-<div asp-validation-summary="ModelOnly"></div>
-<label asp-for="Email"></label><input asp-for="Email" /><span asp-validation-for="Email"></span>
-<label asp-for="Password"></label><input asp-for="Password" /><span asp-validation-for="Password"></span>
-<label><input asp-for="RememberMe" /> Remember me</label>
-<input type="hidden" name="returnUrl" value="@ViewData["ReturnUrl"]" />
-<button type="submit">Sign in</button>
-</form><p>New to ChangeGuard? <a asp-action="Register">Create an account</a></p></section>
+@{
+    ViewData["Title"] = "Sign in";
+    Layout = "_Layout";
+}
+<section class="login-shell">
+    <div class="login-intro">
+        <a class="login-brand" asp-controller="Home" asp-action="Index">ChangeGuard <span>AI</span></a>
+        <div class="login-intro-copy">
+            <p class="login-kicker">SOFTWARE CHANGE INTELLIGENCE</p>
+            <h1>Know what could break <span>before</span> you ship.</h1>
+            <p>Understand code impact, surface hidden dependencies and make every change with confidence.</p>
+        </div>
+        <div class="login-footnote"><span class="status-dot"></span> Secure workspace access</div>
+    </div>
+    <div class="login-form-side">
+        <div class="login-card">
+            <div class="login-card-heading">
+                <div class="login-mark">CG</div>
+                <p class="login-kicker">WELCOME BACK</p>
+                <h2>Sign in to your workspace</h2>
+                <p class="login-subtitle">Enter your account details to continue.</p>
+            </div>
+            <form asp-action="Login" method="post" class="login-form">
+                <div asp-validation-summary="ModelOnly" class="login-validation"></div>
+                <div class="login-field">
+                    <label asp-for="Email">Email address</label>
+                    <input asp-for="Email" type="email" autocomplete="username" placeholder="you@company.com" />
+                    <span asp-validation-for="Email"></span>
+                </div>
+                <div class="login-field">
+                    <label asp-for="Password">Password</label>
+                    <input asp-for="Password" type="password" autocomplete="current-password" placeholder="Enter your password" />
+                    <span asp-validation-for="Password"></span>
+                </div>
+                <div class="login-options">
+                    <label class="remember-option"><input asp-for="RememberMe" /> <span>Remember me</span></label>
+                </div>
+                <input type="hidden" name="returnUrl" value="@ViewData["ReturnUrl"]" />
+                <button class="login-submit" type="submit">Sign in <span aria-hidden="true">→</span></button>
+            </form>
+            <p class="login-register">New to ChangeGuard? <a asp-action="Register">Create an account</a></p>
+            <p class="login-security">Protected sign-in · Your workspace stays private</p>
+        </div>
+    </div>
+</section>
