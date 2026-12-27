@@ -1,4 +1,5 @@
 using ChangeGuard.Models;
+using ChangeGuard.Models.Core;
 using ChangeGuard.Service.Organisations;
 using Microsoft.EntityFrameworkCore;
 using Xunit;
