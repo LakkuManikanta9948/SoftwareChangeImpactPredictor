@@ -38,3 +38,11 @@ jobs:
         run: dotnet ef migrations add RbacSchemaVerification --project ChangeGuard.Models/ChangeGuard.Models.csproj --startup-project ChangeGuard.UI/ChangeGuard.UI.csproj --context ChangeGuard.Models.Core.DatabaseContext --output-dir Migrations
       - name: Verify SQL Server migration
         run: dotnet ef database update --project ChangeGuard.Models/ChangeGuard.Models.csproj --startup-project ChangeGuard.UI/ChangeGuard.UI.csproj --context ChangeGuard.Models.Core.DatabaseContext
+
+      - name: Upload generated EF migration
+        if: success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: changeguard-ef-migrations
+          path: ChangeGuard.Models/Migrations/
+          if-no-files-found: error
