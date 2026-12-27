@@ -1,14 +1,14 @@
 name: ChangeGuard CI
 on:
   push:
-    branches: [ main, feature/rbac-enterprise ]
+    branches: [ main, feature/phase-1-foundation, feature/rbac-enterprise ]
   pull_request:
     branches: [ main ]
+permissions:
+  contents: write
 jobs:
   build-and-test:
     runs-on: ubuntu-latest
-    permissions:
-      contents: read
     env:
       MSSQL_SA_PASSWORD: "Cg-${{ github.run_id }}-Run!X9"
       ConnectionStrings__DefaultConnection: "Server=localhost,1433;Database=ChangeGuardCI;User Id=sa;Password=Cg-${{ github.run_id }}-Run!X9;TrustServerCertificate=True;Encrypt=False"
@@ -23,6 +23,8 @@ jobs:
           - 1433:1433
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - name: Setup .NET 10
         uses: actions/setup-dotnet@v4
         with:
@@ -35,17 +37,37 @@ jobs:
         run: dotnet test ChangeGuard.sln --configuration Release --no-build --logger "trx;LogFileName=test-results.trx"
       - name: Install EF Core CLI
         run: dotnet tool install --global dotnet-ef --version 10.0.0
-      - name: Generate migration
-        run: dotnet ef migrations add RbacSchemaVerification --project ChangeGuard.Models/ChangeGuard.Models.csproj --startup-project ChangeGuard.UI/ChangeGuard.UI.csproj --context ChangeGuard.Models.Core.DatabaseContext --output-dir Migrations
+      - name: Generate phase-one baseline snapshot and RBAC migration
+        run: |
+          git fetch origin feature/phase-1-foundation
+          git worktree add /tmp/changeguard-phase1 origin/feature/phase-1-foundation
+          dotnet ef migrations add BaselineSnapshot --project /tmp/changeguard-phase1/ChangeGuard.Models/ChangeGuard.Models.csproj --startup-project /tmp/changeguard-phase1/ChangeGuard.Models/ChangeGuard.Models.csproj --context ChangeGuard.Models.Core.DatabaseContext --output-dir Migrations
+          cp /tmp/changeguard-phase1/ChangeGuard.Models/Migrations/DatabaseContextModelSnapshot.cs ChangeGuard.Models/Migrations/DatabaseContextModelSnapshot.cs
+          dotnet ef migrations add AddEnterpriseRbac --project ChangeGuard.Models/ChangeGuard.Models.csproj --startup-project ChangeGuard.Models/ChangeGuard.Models.csproj --context ChangeGuard.Models.Core.DatabaseContext --output-dir Migrations
       - name: Create CI database
         run: |
           container_id=$(docker ps -q --filter ancestor=mcr.microsoft.com/mssql/server:2022-latest | head -n 1)
+          for attempt in $(seq 1 30); do
+            if docker exec "$container_id" /opt/mssql-tools18/bin/sqlcmd -S localhost -U sa -P "$MSSQL_SA_PASSWORD" -C -Q "SELECT 1" >/dev/null 2>&1; then break; fi
+            sleep 5
+          done
           docker exec "$container_id" /opt/mssql-tools18/bin/sqlcmd -S localhost -U sa -P "$MSSQL_SA_PASSWORD" -C -Q "IF DB_ID(N'ChangeGuardCI') IS NULL CREATE DATABASE [ChangeGuardCI];"
-      - name: Verify SQL Server migration
-        run: dotnet ef database update --project ChangeGuard.Models/ChangeGuard.Models.csproj --startup-project ChangeGuard.UI/ChangeGuard.UI.csproj --context ChangeGuard.Models.Core.DatabaseContext --connection "$ConnectionStrings__DefaultConnection"
-
+      - name: Apply and verify SQL Server migrations
+        run: |
+          dotnet ef database update --project ChangeGuard.Models/ChangeGuard.Models.csproj --startup-project ChangeGuard.Models/ChangeGuard.Models.csproj --context ChangeGuard.Models.Core.DatabaseContext --connection "$ConnectionStrings__DefaultConnection"
+          container_id=$(docker ps -q --filter ancestor=mcr.microsoft.com/mssql/server:2022-latest | head -n 1)
+          docker exec "$container_id" /opt/mssql-tools18/bin/sqlcmd -S localhost -U sa -P "$MSSQL_SA_PASSWORD" -C -d ChangeGuardCI -Q "IF NOT EXISTS (SELECT 1 FROM __EFMigrationsHistory WHERE MigrationId LIKE '%AddEnterpriseRbac') THROW 51000, 'RBAC migration missing from history', 1; IF OBJECT_ID(N'Permissions', N'U') IS NULL THROW 51001, 'Permissions table missing', 1; IF OBJECT_ID(N'RoleDefinitions', N'U') IS NULL THROW 51002, 'RoleDefinitions table missing', 1; IF OBJECT_ID(N'Projects', N'U') IS NULL THROW 51003, 'Projects table missing', 1; IF OBJECT_ID(N'ApprovalSteps', N'U') IS NULL THROW 51004, 'ApprovalSteps table missing', 1;"
+      - name: Commit verified EF migration
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add ChangeGuard.Models/Migrations/*.cs
+          if ! git diff --cached --quiet; then
+            git commit -m "Add verified enterprise RBAC EF migration"
+            git push origin "HEAD:${GITHUB_REF_NAME}"
+          fi
       - name: Upload generated EF migration
-        if: success()
+        if: always()
         uses: actions/upload-artifact@v4
         with:
           name: changeguard-ef-migrations
