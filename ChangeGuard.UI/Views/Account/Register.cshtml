@@ -1,0 +1,12 @@
+@model ChangeGuard.UI.Models.RegisterViewModel
+@{ ViewData["Title"] = "Create account"; }
+<section class="panel auth-panel"><h1>Create your account</h1>
+<form asp-action="Register" method="post">
+<div asp-validation-summary="ModelOnly"></div>
+<label asp-for="DisplayName"></label><input asp-for="DisplayName" /><span asp-validation-for="DisplayName"></span>
+<label asp-for="Email"></label><input asp-for="Email" /><span asp-validation-for="Email"></span>
+<label asp-for="Password"></label><input asp-for="Password" /><span asp-validation-for="Password"></span>
+<label asp-for="ConfirmPassword"></label><input asp-for="ConfirmPassword" /><span asp-validation-for="ConfirmPassword"></span>
+<button type="submit">Create account</button>
+</form><p>Already registered? <a asp-action="Login">Sign in</a></p></section>
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }
